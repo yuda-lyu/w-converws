@@ -1,11 +1,11 @@
 {
   "name": "w-converws",
-  "version": "1.0.100",
+  "version": "1.0.101",
   "main": "dist/w-converws-server.umd.js",
   "dependencies": {
-    "w-websocket-client": "^1.0.96",
+    "w-websocket-client": "^1.0.97",
     "ws": "^8.23.0",
-    "wsemi": "^1.9.90"
+    "wsemi": "^1.9.91"
   },
   "devDependencies": {
     "w-package-tools": "^1.1.33"
