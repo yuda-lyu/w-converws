@@ -1,14 +1,15 @@
 {
   "name": "w-converws",
-  "version": "1.0.109",
+  "version": "1.0.110",
+  "description": "以WebSocket提供前後端函數執行、廣播與交付之通訊器",
   "main": "dist/w-converws-server.umd.js",
   "dependencies": {
-    "w-websocket-client": "^1.0.105",
+    "w-websocket-client": "^1.0.106",
     "ws": "^8.23.1",
-    "wsemi": "^1.9.106"
+    "wsemi": "^1.9.107"
   },
   "devDependencies": {
-    "w-package-tools": "^1.1.36"
+    "w-package-tools": "^1.1.37"
   },
   "scripts": {
     "test": "mocha --parallel \"test/*.test.mjs\" --timeout 180000",
@@ -24,7 +25,12 @@
     "operator",
     "websocket",
     "nodejs",
-    "browser"
+    "browser",
+    "ws",
+    "rpc",
+    "廣播",
+    "即時通訊",
+    "broadcast"
   ],
   "author": "yuda-lyu(semisphere)",
   "license": "MIT"

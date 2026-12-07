@@ -8,8 +8,24 @@ An operator for websocket in nodejs and browser.
 [![npm download](https://img.shields.io/npm/dm/w-converws.svg)](https://npmjs.org/package/w-converws) 
 [![jsdelivr download](https://img.shields.io/jsdelivr/npm/hm/w-converws.svg)](https://www.jsdelivr.com/package/npm/w-converws)
 
-## Documentation
-To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-converws/WConverwsServer.html).
+## 定位
+以WebSocket提供前後端函數執行、廣播與交付之通訊器
+
+## 何時用 / 不適用
+- 適用:瀏覽器或Node.js前端以WebSocket呼叫Node.js伺服端函數,並接收伺服端廣播
+- 適用:斷線時由用戶端自動重連
+- 不適用:瀏覽器端要把通訊放進Web Worker請用`w-converws-client-webworker`;需要socket.io之長輪詢退路請用`w-conversi`
+- 不適用:大檔上傳下載請用`w-converhp`;只需把伺服端函數映射到前端呼叫,可用`w-comor-websocket`
+
+## API 一覽
+<!-- wpt:api:start files=WConverwsServer.mjs,WConverwsClient.mjs -->
+
+| 名稱 | 參數 | 說明 |
+| --- | --- | --- |
+| WConverwsServer | [opt], [opt.port], [opt.strSplitLength] | 建立WebSocket伺服器 |
+| WConverwsClient | opt, [opt.url], [opt.token], [opt.strSplitLength] | 建立WebSocket使用者(Node.js與Browser)端物件 |
+
+<!-- wpt:api:end -->
 
 ## Parts
 `w-converws` includes 2 parts: 
@@ -216,3 +232,32 @@ wo.on('broadcast', function(data) {
 // client web: deliver prog=100
 // client web: execute: add=3
 ```
+
+## 用法
+
+伺服端與Node.js用戶端寫在同一支程式(取自`srv.mjs`與`scla.mjs`之精簡):
+
+```alias
+import WConverwsServer from 'w-converws/dist/w-converws-server.umd.js'
+import WConverwsClient from 'w-converws/dist/w-converws-client.umd.js'
+
+//伺服端
+let wos = new WConverwsServer({ port: 8080 })
+wos.on('execute', (func, input, callback) => {
+    if (func === 'add') {
+        callback(input.p1 + input.p2)
+    }
+})
+
+//用戶端
+let woc = new WConverwsClient({ url: 'ws://localhost:8080', token: '*' })
+woc.on('openOnce', async () => {
+    let r = await woc.execute('add', { p1: 1, p2: 2 })
+    console.log(r)
+    // => 3
+    process.exit(0) //示範用: 伺服端物件未提供停止方法
+})
+```
+
+## Documentation
+To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-converws/WConverwsServer.html).
